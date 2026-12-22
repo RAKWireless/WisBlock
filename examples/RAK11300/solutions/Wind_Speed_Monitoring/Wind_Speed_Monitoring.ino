@@ -13,8 +13,7 @@
 
 #include <stdio.h>
 
-#include "mbed.h"
-#include "rtos.h"
+#include <Ticker.h>
 #include <ModbusRTU.h>  //http://librarymanager/All#modbus-esp8266
 
 ModbusRTU mb;
@@ -26,8 +25,6 @@ bool cbWrite(Modbus::ResultCode event, uint16_t transactionId, void* data)
   Serial.print(event, HEX);
   return true;
 }
-using namespace std::chrono_literals;
-using namespace std::chrono;
 
 bool doOTAA = true;   // OTAA is used by default.
 #define SCHED_MAX_EVENT_DATA_SIZE APP_TIMER_SCHED_EVENT_DATA_SIZE /**< Maximum size of scheduler events. */
@@ -91,7 +88,7 @@ uint8_t nodeAppsKey[16] = {0xFB, 0xAC, 0xB6, 0x47, 0xF3, 0x58, 0x45, 0xC7, 0x50,
 static uint8_t g_m_lora_app_data_buffer[LORAWAN_APP_DATA_BUFF_SIZE];        //< Lora user application data buffer.
 static lmh_app_data_t g_m_lora_app_data = {g_m_lora_app_data_buffer, 0, 0, 0, 0}; //< Lora user application data structure.
 
-mbed::Ticker appTimer;
+Ticker appTimer;
 void tx_lora_periodic_handler(void);
 
 static uint32_t g_count = 0;
@@ -233,6 +230,7 @@ void loop()
   if (send_now)
   {
     send_now = false;
+    Serial.println("Sending frame now...");
     send_lora_frame();
   }
 }
@@ -254,8 +252,8 @@ void lorawan_has_joined_handler(void)
   if (ret == LMH_SUCCESS)
   {
     delay(1000);
-    // Start the application timer. Time has to be in microseconds
-    appTimer.attach(tx_lora_periodic_handler, (std::chrono::microseconds)(LORAWAN_APP_INTERVAL * 1000));
+    // Start the application timer. Time is in milliseconds
+    appTimer.attach_ms(LORAWAN_APP_INTERVAL, tx_lora_periodic_handler);
   }
 }
 /**@brief LoRa function for handling OTAA join failed
@@ -350,8 +348,6 @@ void send_lora_frame(void)
 */
 void tx_lora_periodic_handler(void)
 {
-  appTimer.attach(tx_lora_periodic_handler, (std::chrono::microseconds)(LORAWAN_APP_INTERVAL * 1000));
-  Serial.println("Sending frame now...");
   // This is a timer interrupt, do not do lengthy things here. Signal the loop() instead
   send_now = true;
 }

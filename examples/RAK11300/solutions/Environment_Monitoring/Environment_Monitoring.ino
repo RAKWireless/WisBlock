@@ -14,11 +14,8 @@
 
 #include <stdio.h>
 
-#include "mbed.h"
-#include "rtos.h"
+#include <Ticker.h>
 
-using namespace std::chrono_literals;
-using namespace std::chrono;
 
 #include <Wire.h>
 #include <Adafruit_Sensor.h>
@@ -76,7 +73,7 @@ uint8_t nodeAppsKey[16] = {0xFB, 0xAC, 0xB6, 0x47, 0xF3, 0x58, 0x45, 0xC7, 0x50,
 static uint8_t m_lora_app_data_buffer[LORAWAN_APP_DATA_BUFF_SIZE];			  //< Lora user application data buffer.
 static lmh_app_data_t m_lora_app_data = {m_lora_app_data_buffer, 0, 0, 0, 0}; //< Lora user application data structure.
 
-mbed::Ticker appTimer;
+Ticker appTimer;
 void tx_lora_periodic_handler(void);
 
 static uint32_t count = 0;
@@ -210,6 +207,7 @@ void loop()
   if (send_now)
   {
     send_now = false;
+    Serial.println("Sending frame now...");
     digitalWrite(LED_BLUE, HIGH);
     send_lora_frame();
   }
@@ -245,8 +243,8 @@ void lorawan_has_joined_handler(void)
   if (ret == LMH_SUCCESS)
   {
     delay(1000);
-    // Start the application timer. Time has to be in microseconds
-    appTimer.attach(tx_lora_periodic_handler, (std::chrono::microseconds)(LORAWAN_APP_INTERVAL * 1000));
+    // Start the application timer. Time is in milliseconds
+    appTimer.attach_ms(LORAWAN_APP_INTERVAL, tx_lora_periodic_handler);
   }
 }
 
@@ -309,8 +307,6 @@ void send_lora_frame(void)
 */
 void tx_lora_periodic_handler(void)
 {
-  appTimer.attach(tx_lora_periodic_handler, (std::chrono::microseconds)(LORAWAN_APP_INTERVAL * 1000));
-  Serial.println("Sending frame now...");
   // This is a timer interrupt, do not do lengthy things here. Signal the loop() instead
   send_now = true;
 }

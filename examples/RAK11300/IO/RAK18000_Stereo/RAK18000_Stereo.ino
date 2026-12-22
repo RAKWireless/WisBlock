@@ -35,6 +35,9 @@ void setup() {
 		}
 	}
 
+  // The microphones are in the IO slot: data on WB_IO3, clock on WB_IO4
+  PDM.setDIN(WB_IO3);
+  PDM.setCLK(WB_IO4);
   PDM.setBufferSize(256);
   // configure the data receive callback
   PDM.onReceive(onPDMdata);
@@ -42,9 +45,9 @@ void setup() {
   PDM.setGain(20);
   
   // initialize PDM with:
-  // - 2 means stereo, 1 means single
+  // - one channel: the PDM library of arduino-pico records one microphone only
   // - a 16 kHz sample rate
-  if (!PDM.begin(2, 16000)) 
+  if (!PDM.begin(1, 16000)) 
   {
     Serial.println("Failed to start PDM!");
     while (1);

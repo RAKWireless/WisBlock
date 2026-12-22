@@ -600,7 +600,7 @@ static int at_exec_join(char *str)
 			if (loop_thread != NULL)
 			{
 				APP_LOG("AT", "Request Join");
-				osSignalSet(loop_thread, SIGNAL_JOIN);
+				notify_loop(SIGNAL_JOIN);
 			}
 		}
 
@@ -616,7 +616,7 @@ static int at_exec_join(char *str)
 		// {
 		// 	// If auto join is set, restart the device to start join process
 		// 	delay(100);
-		// 	NVIC_SystemReset();
+		// 	rp2040.reboot();
 		// 	return 0;
 		// }
 	}
@@ -913,7 +913,7 @@ static int at_query_status(void)
 static int at_exec_reboot(void)
 {
 	delay(100);
-	NVIC_SystemReset();
+	rp2040.reboot();
 	return 0;
 }
 

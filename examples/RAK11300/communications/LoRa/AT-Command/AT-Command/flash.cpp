@@ -9,20 +9,32 @@
  * 
  */
 #include "main.h"
-#include <hardware/flash.h>
+#include <EEPROM.h>
+#include <pico/unique_id.h>
 
 uint16_t g_sw_ver_1 = 1; // major version increase on API change / not backwards compatible
 uint16_t g_sw_ver_2 = 0; // minor version increase on API change / backward compatible
 uint16_t g_sw_ver_3 = 0; // patch version increase on bugfix, no affect on API
 
-#define FLASH_TARGET_OFFSET (PICO_FLASH_SIZE_BYTES - FLASH_SECTOR_SIZE)
+/**
+ * @brief Writes the settings to the flash
+ * 
+ * The EEPROM library keeps them in RAM and writes them to a sector at the end of the flash.
+ */
+static void write_settings(void)
+{
+	EEPROM.put(0, g_lorawan_settings);
+	EEPROM.commit();
+}
 
 void make_credentials(void)
 {
 	uint8_t pico_id[8];
 
 	// Get flash ID
-	getUniqueDeviceID(pico_id);
+	pico_unique_board_id_t board_id;
+	pico_get_unique_board_id(&board_id);
+	memcpy(pico_id, board_id.id, sizeof(pico_id));
 
 #if APP_DEBUG > 0
 	Serial.print("RP2040 Flash ID: ");
@@ -95,14 +107,11 @@ void init_flash(void)
 	// Check if valid data is in the flash
 	s_lorawan_settings flash_settings;
 
-	APP_LOG("FLASH", "Flash size %lX - Flash sector size %lX", PICO_FLASH_SIZE_BYTES, FLASH_SECTOR_SIZE);
-	APP_LOG("FLASH", "Trying to read from Flash address %lX", XIP_BASE + FLASH_TARGET_OFFSET);
 	APP_LOG("FLASH", "Data size %ld", sizeof(s_lorawan_settings));
 	APP_LOG("FLASH", "Data size %ld", sizeof(flash_settings));
 
-	uint32_t ints = save_and_disable_interrupts();
-	memcpy((void *)&flash_settings, (void *)(XIP_BASE + FLASH_TARGET_OFFSET), sizeof(flash_settings));
-	restore_interrupts(ints);
+	EEPROM.begin(sizeof(s_lorawan_settings));
+	EEPROM.get(0, flash_settings);
 
 	APP_LOG("FLASH", "Mark1: %0X Mark2: %0X", flash_settings.valid_mark_1, flash_settings.valid_mark_2);
 	APP_LOG("FLASH", "Region: %d", flash_settings.lora_region);
@@ -115,8 +124,7 @@ void init_flash(void)
 		make_credentials();
 
 		// Write new data to the flash
-		eraseDataFlash();
-		writeDataToFlash((uint8_t *)&g_lorawan_settings);
+		write_settings();
 	}
 	else
 	{
@@ -129,17 +137,14 @@ bool save_settings(void)
 {
 	// Get settings from flash
 	s_lorawan_settings flash_settings;
-	uint32_t ints = save_and_disable_interrupts();
-	memcpy((void *)&flash_settings, (void *)(XIP_BASE + FLASH_TARGET_OFFSET), sizeof(flash_settings));
-	restore_interrupts(ints);
+	EEPROM.get(0, flash_settings);
 
 	// Compare flash content with current settings
 	if (memcmp((void *)&flash_settings, (void *)&g_lorawan_settings, sizeof(s_lorawan_settings)) != 0)
 	{
 		APP_LOG("FLASH", "Flash content changed, writing new data");
 		// Write new data to the flash
-		eraseDataFlash();
-		writeDataToFlash((uint8_t *)&g_lorawan_settings);
+		write_settings();
 	}
 	else
 	{
@@ -156,8 +161,7 @@ void flash_reset(void)
 	// Create default settings from devices flash ID
 	make_credentials();
 	// Erase the flash, then call init_flash to restore defaults
-	eraseDataFlash();
-	writeDataToFlash((uint8_t *)&g_lorawan_settings);
+	write_settings();
 }
 
 /**
