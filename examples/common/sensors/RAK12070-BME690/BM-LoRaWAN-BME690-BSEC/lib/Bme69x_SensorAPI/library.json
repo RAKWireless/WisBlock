@@ -1,0 +1,8 @@
+{
+  "name": "Bme69x_SensorAPI",
+  "version": "0.0.1",
+  "description": "Bosch BME69x SensorAPI (C driver, BME690 support) taken unmodified from BME690-Arduino-lib-unofficial",
+  "frameworks": "*",
+  "platforms": "*",
+  "build": { "includeDir": "src" }
+}
