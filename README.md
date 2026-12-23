@@ -121,6 +121,7 @@ To buy WisBlock modules please visit our [online store](https://store.rakwireles
             - [RAK12047_VOC_GetVOCIndex_SGP40](/examples/common/sensors/RAK12047_VOC_GetVOCIndex_SGP40/)
             - [RAK12059_liquid_level_measurement](/examples/common/sensors/RAK12059_liquid_level_measurement/)
             - [RAK12070-BME690](/examples/common/sensors/RAK12070-BME690/)
+                - [BM-LoRaWAN-BME690-BSEC](/examples/common/sensors/RAK12070-BME690/BM-LoRaWAN-BME690-BSEC/)
                 - [RAK12070-BME690-IAQ](/examples/common/sensors/RAK12070-BME690/RAK12070-BME690-IAQ/)
                 - [RAK12070-BME690-Simple](/examples/common/sensors/RAK12070-BME690/RAK12070-BME690-Simple/)
             - [RAK12500_GPS_ZOE-M8Q](/examples/common/sensors/RAK12500_GPS_ZOE-M8Q/)
