@@ -47,7 +47,7 @@ The software on the RAK3312
 ### IDE, BSP's and libraries:
 - [PlatformIO](https://platformio.org/install)
 - [Espressif ESP32 BSP](https://docs.platformio.org/en/latest/boards/index.html#espressif-32)
-- [Patch to use RAK3312 with PlatformIO](https://github.com/RAKWireless/WisBlock/tree/master/PlatformIO)
+- [Patch to use RAK3312 with PlatformIO](https://github.com/RAKWireless/WisBlock/blob/master/PlatformIO/RAK_PATCH_V2.md)
 - [NeoPixelBus library](https://github.com/Makuna/NeoPixelBus)
 
 The libraries are installed automatically by PlatformIO.    

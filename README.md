@@ -575,7 +575,7 @@ To buy WisBlock modules please visit our [online store](https://store.rakwireles
 ----
 
 - PlatformIO installation
-   - [Patch for PIO installation](PlatformIO)
+   - [Building the examples with PlatformIO](PlatformIO)
    - [RAK4630 PlatformIO files](PlatformIO/RAK4630/)
    - [RAK11200 PlatformIO files](PlatformIO/RAK11200/)
    - [RAK11300 PlatformIO files](PlatformIO/RAK11300/)
