@@ -19,11 +19,7 @@
 
 #include <stdio.h>
 
-#include "mbed.h"
-#include "rtos.h"
-
-using namespace std::chrono_literals;
-using namespace std::chrono;
+#include <Ticker.h>
 
 
 Channel_Mode channels = left; // stereo or left or right
@@ -97,7 +93,7 @@ int join_flag = 0;
 TimerEvent_t ledTimer;
 void led_off_timer_handler(void);
 
-mbed::Ticker appTimer;
+Ticker appTimer;
 void tx_lora_periodic_handler(void);
 
 static uint32_t count = 0;
@@ -214,8 +210,13 @@ void setup()
   // Start Join procedure
   lmh_join();
 
+  // Microphone pins: data on WB_IO3, clock on WB_IO4
+  PDM.setDIN(WB_IO3);
+  PDM.setCLK(WB_IO4);
   // configure the data receive callback
   PDM.onReceive(onPDMdata);
+  // audio_threshold needs a gain of 4. With the default one of arduino-pico the level is 4 times higher
+  PDM.setGain(4);
   // initialize PDM with:
   // - one channel (mono mode)
   // - a 16 kHz sample rate
@@ -279,8 +280,8 @@ void lorawan_has_joined_handler(void)
   {
     join_flag = 1;
     delay(1000);
-    // Start the application timer. Time has to be in microseconds
-    appTimer.attach(tx_lora_periodic_handler, (std::chrono::microseconds)(LORAWAN_APP_INTERVAL * 1000));
+    // Start the application timer. Time is in milliseconds
+    appTimer.attach_ms(LORAWAN_APP_INTERVAL, tx_lora_periodic_handler);
   }
 }
 /**@brief LoRa function for handling OTAA join failed
@@ -362,15 +363,17 @@ void led_off_timer_handler(void)
 */
 void tx_lora_periodic_handler(void)
 {
-  appTimer.attach(tx_lora_periodic_handler, (std::chrono::microseconds)(LORAWAN_APP_INTERVAL * 1000));
   // This is a timer interrupt, do not do lengthy things here. Signal the loop() instead
   sendflag = 0;
 }
 
 
 void onPDMdata() {
-  // query the number of bytes available
-  // read into the sample buffer
-  PDM.read((uint8_t *)sampleBuffer, BUFFER_SIZE * 2);
-  read_flag = 1;
+  // read into the sample buffer. One read can return less than a full buffer
+  static size_t bytesRead = 0;
+  bytesRead += PDM.read((uint8_t *)sampleBuffer + bytesRead, sizeof(sampleBuffer) - bytesRead);
+  if (bytesRead >= sizeof(sampleBuffer)) {
+    bytesRead = 0;
+    read_flag = 1;
+  }
 }
