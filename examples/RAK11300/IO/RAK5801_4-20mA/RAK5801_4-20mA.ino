@@ -8,6 +8,8 @@
  */
  
 #include <Arduino.h>
+// adc_init(), adc_select_input() and adc_read() come from the Pico SDK
+#include <hardware/adc.h>
 
 #define NO_OF_SAMPLES 32
 

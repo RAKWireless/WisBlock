@@ -10,15 +10,9 @@
  */
 #include <Arduino.h>
 #include <LoRaWan-Arduino.h>
-#include <mbed.h>
-#include <rtos.h>
-#include <multicore.h>
+#include <FreeRTOS.h>
+#include <task.h>
 #include <time.h>
-
-using namespace rtos;
-using namespace mbed;
-using namespace std::chrono_literals;
-using namespace std::chrono;
 
 // Debug
 // Debug output set to 0 to disable app debug output
@@ -52,7 +46,8 @@ extern TimerEvent_t app_timer;
 extern uint16_t g_sw_ver_1; // major version increase on API change / not backwards compatible
 extern uint16_t g_sw_ver_2; // minor version increase on API change / backward compatible
 extern uint16_t g_sw_ver_3; // patch version increase on bugfix, no affect on API
-extern osThreadId loop_thread;
+extern TaskHandle_t loop_thread;
+void notify_loop(uint32_t signals);
 
 //***************************************************
 // Signals to wake up the loop() binary coded!!!!

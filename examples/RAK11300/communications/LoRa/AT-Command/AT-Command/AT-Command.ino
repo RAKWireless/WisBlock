@@ -1,7 +1,20 @@
 #include "main.h"
 
-/** Loop thread ID */
-osThreadId loop_thread = NULL;
+/** Task that runs loop() */
+TaskHandle_t loop_thread = NULL;
+
+/**
+ * @brief Wake up loop() with signals, once it runs
+ * 
+ * @param signals SIGNAL_... bits to set
+ */
+void notify_loop(uint32_t signals)
+{
+	if (loop_thread != NULL)
+	{
+		xTaskNotify(loop_thread, signals, eSetBits);
+	}
+}
 
 /** Timer for periodic sending */
 TimerEvent_t app_timer;
@@ -12,10 +25,7 @@ TimerEvent_t app_timer;
  */
 void trigger_sending(void)
 {
-	if (loop_thread != NULL)
-	{
-		osSignalSet(loop_thread, SIGNAL_SEND);
-	}
+	notify_loop(SIGNAL_SEND);
 }
 
 /**
@@ -68,47 +78,48 @@ void setup(void)
 
 void loop()
 {
-	loop_thread = osThreadGetId();
+	loop_thread = xTaskGetCurrentTaskHandle();
 
 	// This code part is power saving and sleeps as long as possible
-	osEvent event = osSignalWait(0, osWaitForever);
+	uint32_t signals = 0;
+	BaseType_t notified = xTaskNotifyWait(0, 0xFFFFFFFF, &signals, portMAX_DELAY);
 
 	digitalWrite(LED_BUILTIN, HIGH);
-	if (event.status == osEventSignal)
+	if (notified == pdTRUE)
 	{
-		// Serial.printf("Signal %02X", event.value.signals);
-		if ((event.value.signals & SIGNAL_JOIN) == SIGNAL_JOIN)
+		// Serial.printf("Signal %02X", signals);
+		if ((signals & SIGNAL_JOIN) == SIGNAL_JOIN)
 		{
 			APP_LOG("APP", "Start Join");
 			init_lora();
 			digitalWrite(LED_BLUE, HIGH);
 		}
-		if ((event.value.signals & SIGNAL_JOIN_SUCCESS) == SIGNAL_JOIN_SUCCESS)
+		if ((signals & SIGNAL_JOIN_SUCCESS) == SIGNAL_JOIN_SUCCESS)
 		{
 			DualSerial("AT+JOIN=SUCCESS\n");
 			digitalWrite(LED_BLUE, LOW);
 		}
-		if ((event.value.signals & SIGNAL_JOIN_FAIL) == SIGNAL_JOIN_FAIL)
+		if ((signals & SIGNAL_JOIN_FAIL) == SIGNAL_JOIN_FAIL)
 		{
 			DualSerial("AT+JOIN=FAIL\n");
 			digitalWrite(LED_BLUE, LOW);
 		}
-		if ((event.value.signals & SIGNAL_UNCONF_TX) == SIGNAL_UNCONF_TX)
+		if ((signals & SIGNAL_UNCONF_TX) == SIGNAL_UNCONF_TX)
 		{
 			DualSerial("AT+SEND=SUCCESS\n");
 			digitalWrite(LED_BLUE, LOW);
 		}
-		if ((event.value.signals & SIGNAL_CONF_TX_ACK) == SIGNAL_CONF_TX_ACK)
+		if ((signals & SIGNAL_CONF_TX_ACK) == SIGNAL_CONF_TX_ACK)
 		{
 			DualSerial("AT+SEND=SUCCESS\n");
 			digitalWrite(LED_BLUE, LOW);
 		}
-		if ((event.value.signals & SIGNAL_CONF_TX_NAK) == SIGNAL_CONF_TX_NAK)
+		if ((signals & SIGNAL_CONF_TX_NAK) == SIGNAL_CONF_TX_NAK)
 		{
 			DualSerial("AT+SEND=FAIL\n");
 			digitalWrite(LED_BLUE, LOW);
 		}
-		if ((event.value.signals & SIGNAL_RX) == SIGNAL_RX)
+		if ((signals & SIGNAL_RX) == SIGNAL_RX)
 		{
 			APP_LOG("APP", "RX finished %d bytes, RSSI %d, SNR %d\n", g_rx_data_len, g_last_rssi, g_last_snr);
 			DualSerial("RX:%d:%d:%d:%d:", g_last_fport, g_rx_data_len, g_last_rssi, g_last_snr);
@@ -119,7 +130,7 @@ void loop()
 			DualSerial("\nOK\n");
 			digitalWrite(LED_BLUE, LOW);
 		}
-		if ((event.value.signals & SIGNAL_SEND) == SIGNAL_SEND)
+		if ((signals & SIGNAL_SEND) == SIGNAL_SEND)
 		{
 			digitalWrite(LED_BLUE, HIGH);
 
@@ -138,7 +149,7 @@ void loop()
 				APP_LOG("APP", "Packet error, too big to send with current DR");
 				lmh_datarate_set(DR_5, false);
 				APP_LOG("APP", "Trigger resending the packet with DR 5");
-				osSignalSet(loop_thread, SIGNAL_SEND);
+				notify_loop(SIGNAL_SEND);
 				break;
 			}
 		}
