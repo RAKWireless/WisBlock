@@ -34,12 +34,14 @@ Everything else is downloaded on the first build.
 
 ## Building an example
 
-Most folders in [examples](../examples) have a `platformio.ini` with the board, libraries and settings they need:
+Most folders in [examples](../examples) and [tutorials](../tutorials) have a `platformio.ini` with the board, libraries and settings they need:
 
 1. Open the folder of the example in the PlatformIO IDE, or go to it in a terminal.
 2. Build and upload with `pio run -t upload`, or with the buttons of the PlatformIO IDE.
 
 The examples in [examples/common](../examples/common) run on several WisBlock Cores and build for the RAK4631 by default. For another one, name its environment: `pio run -e rak3312 -t upload`. The `platformio.ini` of each example lists the ones it builds for.
+
+The [WisBlock-TagoIO](../tutorials/WisBlock-TagoIO) tutorial is written for RUI3, so its `platformio.ini` uses [platform-rakwireless-rui3](https://github.com/RAKWireless/platform-rakwireless-rui3) instead.
 
 For an example without a `platformio.ini`, or for your own sketch, create a project with one like the above, copy the sketch into its `src` folder and add the libraries it includes to `lib_deps`. The sketches in [examples/WisBlock-Audio](../examples/WisBlock-Audio) do not build with this platform, because RAK's audio library needs parts of RAK's Arduino IDE packages.
 
