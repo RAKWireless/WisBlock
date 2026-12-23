@@ -43,7 +43,7 @@ The examples in [examples/common](../examples/common) run on several WisBlock Co
 
 The [WisBlock-TagoIO](../tutorials/WisBlock-TagoIO) tutorial is written for RUI3, so its `platformio.ini` uses [platform-rakwireless-rui3](https://github.com/RAKWireless/platform-rakwireless-rui3) instead.
 
-For an example without a `platformio.ini`, or for your own sketch, create a project with one like the above, copy the sketch into its `src` folder and add the libraries it includes to `lib_deps`. The sketches in [examples/WisBlock-Audio](../examples/WisBlock-Audio) do not build with this platform, because RAK's audio library needs parts of RAK's Arduino IDE packages.
+For an example without a `platformio.ini`, or for your own sketch, create a project with one like the above, copy the sketch into its `src` folder and add the libraries it includes to `lib_deps`.
 
 ## Documentation
 
