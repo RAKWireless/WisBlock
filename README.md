@@ -389,13 +389,7 @@ To buy WisBlock modules please visit our [online store](https://store.rakwireles
                 - [ble_environment_node](/examples/RAK4630/solutions/BLE_Gateway/ble_environment_node/)
                 - [ble_gateway](/examples/RAK4630/solutions/BLE_Gateway/ble_gateway/)
             - [Blues-Hummingbird-Gateway](/examples/RAK4630/solutions/Blues-Hummingbird-Gateway/)
-                - [Arduino](/examples/RAK4630/solutions/Blues-Hummingbird-Gateway/Arduino/)
-                    - [Blues-Hummingbird-Gateway](/examples/RAK4630/solutions/Blues-Hummingbird-Gateway/Arduino/Blues-Hummingbird-Gateway/)
-                - [PlatformIO](/examples/RAK4630/solutions/Blues-Hummingbird-Gateway/PlatformIO/)
             - [Blues-WisBlock-Tracker](/examples/RAK4630/solutions/Blues-WisBlock-Tracker/)
-                - [Arduino](/examples/RAK4630/solutions/Blues-WisBlock-Tracker/Arduino/)
-                    - [Blues-WisBlock-Tracker](/examples/RAK4630/solutions/Blues-WisBlock-Tracker/Arduino/Blues-WisBlock-Tracker/)
-                - [PlatformIO](/examples/RAK4630/solutions/Blues-WisBlock-Tracker/PlatformIO/)
             - [Environment_Monitoring](/examples/RAK4630/solutions/Environment_Monitoring/)
             - [GPS_Tracker](/examples/RAK4630/solutions/GPS_Tracker/)
             - [Hydraulic_Pressure_Monitoring](/examples/RAK4630/solutions/Hydraulic_Pressure_Monitoring/)
@@ -576,7 +570,7 @@ To buy WisBlock modules please visit our [online store](https://store.rakwireles
 ----
 
 - PlatformIO installation
-   - [Patch for PIO installation](PlatformIO)
+   - [Building the examples with PlatformIO](PlatformIO)
    - [RAK4630 PlatformIO files](PlatformIO/RAK4630/)
    - [RAK11200 PlatformIO files](PlatformIO/RAK11200/)
    - [RAK11300 PlatformIO files](PlatformIO/RAK11300/)

@@ -6,7 +6,7 @@
 // Template ID, Device Name and Auth Token are provided by the Blynk.Cloud
 // See the Device Info tab, or Template settings
 #define BLYNK_TEMPLATE_ID "TMPL320J4BUQ" // use your own template ID from the generated template.
-#define BLYNK_DEVICE_NAME "Quickstart Template" // use your own device name from the generated template.
+#define BLYNK_TEMPLATE_NAME "Quickstart Template" // use your own device name from the generated template.
 #define BLYNK_AUTH_TOKEN "HU-yVkXbPSKOB7VYdCFf3ESB0xJ03p3Z"; // use your own blynk auth token name from the generated template.
 #include <Wire.h>
 #include "SparkFun_MLX90632_Arduino_Library.h"   // Click here to get the library: http://librarymanager/AllSparkFun_MLX90632_Arduino_Library
@@ -18,7 +18,7 @@ MLX90632 RAK_TempSensor;
 
 
 #include <WiFi.h>
-#include <WiFiClient.h>w
+#include <WiFiClient.h>
 #include <BlynkSimpleEsp32.h>
 
 char auth[] = BLYNK_AUTH_TOKEN; //this is provided on your template

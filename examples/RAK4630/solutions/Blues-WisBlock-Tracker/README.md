@@ -26,6 +26,10 @@ Optional you can add a RAK1906 environment sensor to the WisBlock Base Board.
 
 The code in this repository supports beside of the communication to the Blues Notecard, the LoRaWAN connection and a RAK1906 environment sensor.
 
+The code builds with both the Arduino IDE and PlatformIO:
+- **Arduino IDE:** open `Blues-WisBlock-Tracker.ino` and select the board **WisBlock RAK4631** from _RAKwireless nRF Boards_. The board _WisBlock Core RAK4631 Board_ has a similar name but is for RUI3, and the code does not build with it.
+- **PlatformIO:** open this folder.
+
 | Module | Function | Storepage |
 | --- | --- | --- |
 | Blues NoteCard | Cellular modem | [Choose one for your region](https://shop.blues.io/collections/notecard?_gl=1*1ikl0yz*_ga*MTA3NTk4Nzc2My4xNjg5NzI0NjI3*_ga_PJ7RGMWWBX*MTY5MzY0NjI5NS4xMzguMS4xNjkzNjQ2OTg2LjU2LjAuMA..&_ga=2.90751256.308929740.1693641831-1075987763.1689724627) ↗️ |

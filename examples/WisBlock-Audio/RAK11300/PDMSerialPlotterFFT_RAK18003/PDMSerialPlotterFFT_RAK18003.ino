@@ -49,6 +49,9 @@ void setup() {
 
   RAK18003Init();
 
+  // Microphone pins: data on WB_IO3, clock on WB_IO4
+  PDM.setDIN(WB_IO3);
+  PDM.setCLK(WB_IO4);
   // configure the data receive callback
   PDM.onReceive(onPDMdata);
   // initialize PDM with:
@@ -92,9 +95,13 @@ void loop() {
   }
 }
 void onPDMdata() {
-  // read into the sample buffer
-  PDM.read(sampleBuffer, BUFFER_SIZE * 2);
-  read_flag = 1;
+  // read into the sample buffer. One read can return less than a full buffer
+  static size_t bytesRead = 0;
+  bytesRead += PDM.read((uint8_t *)sampleBuffer + bytesRead, sizeof(sampleBuffer) - bytesRead);
+  if (bytesRead >= sizeof(sampleBuffer)) {
+    bytesRead = 0;
+    read_flag = 1;
+  }
 }
 void RAK18003Init(void)
 {

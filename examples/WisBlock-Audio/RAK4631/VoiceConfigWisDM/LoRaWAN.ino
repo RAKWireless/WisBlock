@@ -22,10 +22,10 @@ uint8_t gAppPort = LORAWAN_APP_PORT;                       /* data port*/
 static lmh_param_t g_lora_param_init = {LORAWAN_ADR_ON, LORAWAN_DATERATE, LORAWAN_PUBLIC_NETWORK, JOINREQ_NBTRIALS, LORAWAN_TX_POWER, LORAWAN_DUTYCYCLE_OFF};
 
 // Foward declaration
-static void lorawan_has_joined_handler(void);
-static void lorawan_join_failed_handler(void);
-static void lorawan_rx_handler(lmh_app_data_t *app_data);
-static void lorawan_confirm_class_handler(DeviceClass_t Class);
+void lorawan_has_joined_handler(void);
+void lorawan_join_failed_handler(void);
+void lorawan_rx_handler(lmh_app_data_t *app_data);
+void lorawan_confirm_class_handler(DeviceClass_t Class);
 
 /**@brief Structure containing LoRaWan callback functions, needed for lmh_init()
 */
@@ -51,7 +51,7 @@ static lmh_app_data_t m_lora_app_data = {m_lora_app_data_buffer, 0, 0, 0, 0}; //
 int join_flag = 0;
 TimerEvent_t appTimer;
 
-static uint32_t timers_init(void);
+uint32_t timers_init(void);
 static uint32_t count = 0;
 static uint32_t count_fail = 0;
 
@@ -173,7 +173,7 @@ void lorawan_has_joined_handler(void)
 }
 /**@brief LoRa function for handling OTAA join failed
 */
-static void lorawan_join_failed_handler(void)
+void lorawan_join_failed_handler(void)
 {
   Serial.println("OTAA join failed!");
   Serial.println("Check your EUI's and Keys's!");

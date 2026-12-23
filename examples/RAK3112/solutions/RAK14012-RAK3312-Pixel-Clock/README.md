@@ -18,7 +18,7 @@ The time and date are retrieved from an NTP server over WiFi and displayed using
 Optional a WisBlock Radar Sensor Module can be used to switch off the clock display if the room is not occupied.
 
 _**REMARK**_
-This project is made with PlatformIO!
+This project builds with both PlatformIO and the Arduino IDE.
 
 _**Recoomendation**_
 Use the RAK14012 with an extra 5V power supply for flicker-free results.
@@ -44,17 +44,25 @@ The 3D files for this enclosure can be found on [MakerWorld](https://makerworld.
 ## Software
 The software on the RAK3312      
 
-### IDE, BSP's and libraries:
-- [PlatformIO](https://platformio.org/install)
-- [Espressif ESP32 BSP](https://docs.platformio.org/en/latest/boards/index.html#espressif-32)
-- [Patch to use RAK3312 with PlatformIO](https://github.com/RAKWireless/WisBlock/tree/master/PlatformIO)
-- [NeoPixelBus library](https://github.com/Makuna/NeoPixelBus)
+The project builds with both the Arduino IDE and PlatformIO.
 
-The libraries are installed automatically by PlatformIO.    
+### Arduino IDE
+
+1. In _Tools > Board > Boards Manager_, search for `esp32` and install **esp32 by Espressif Systems**, version 3.3.12.
+2. In _Tools > Board > esp32_, select **RAKwireless RAK3112**. This is the module on the RAK3312. Keep the default board options.
+3. In _Tools > Manage Libraries_, install:
+   - **ArduinoJson** by Benoit Blanchon.
+   - **NimBLE-Arduino** by h2zero, version **1.4.3**. Do not update it to 2.x: the project still builds, but the WiFi setup over Bluetooth stops working.
+4. Download the [CORE3 branch of NeoPixelBus](https://github.com/Makuna/NeoPixelBus/archive/refs/heads/CORE3.zip) and install it with _Sketch > Include Library > Add .ZIP Library_. The version in the Library Manager (2.8.4) does not build with this version of the ESP32 boards.
+5. Open `RAK14012-RAK3312-Pixel-Clock.ino`, select the port and upload.
+
+### PlatformIO
+
+Open this folder and upload. PlatformIO installs the [RAKwireless platform](https://github.com/RAKWireless/platform-rakwireless-arduino) and the libraries automatically.
 
 ----
 
 # Setting up WiFi credentials
 The application uses MultiWiFi class to search for up to three WiFi networks and connect to the one with the better signal quality.
-The three WiFi networks can be hard-coded in [src/wifi.cpp line 44](./src/wifi.cpp).
+The three WiFi networks can be hard-coded in [wifi.cpp line 45](./wifi.cpp#L45).
 

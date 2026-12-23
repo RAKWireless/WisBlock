@@ -52,6 +52,9 @@ void setup() {
     }
   }
 
+  // Microphone pins: data on WB_IO3, clock on WB_IO4
+  PDM.setDIN(WB_IO3);
+  PDM.setCLK(WB_IO4);
   // configure the data receive callback
   PDM.onReceive(onPDMdata);
   // initialize PDM with:
