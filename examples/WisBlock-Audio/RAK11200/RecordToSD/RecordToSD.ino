@@ -22,7 +22,6 @@
 #include "FS.h"
 #include "SD.h"
 #include "SPI.h"
-#include "PDM.h"
 
 File new_audio_file;
 // default number of output channels

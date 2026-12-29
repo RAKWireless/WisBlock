@@ -16,6 +16,7 @@
 #ifdef NRF52_SERIES
 #include <Adafruit_TinyUSB.h>
 #endif
+#include <LoRaWan-RAK4630.h> //http://librarymanager/All#SX126x
 #include "audio.h" // Click here to install the library: http://librarymanager/All#RAKwireless-Audio
 #include <stdio.h>
 #include <CDSpotter.h>
