@@ -21,7 +21,7 @@
  */
 #include <Arduino.h>
 #include <Wire.h>		  // Include the I2C communication library
-#include <7semi_BME690.h> // Include the BME690 sensor library
+#include <7semi_BME690.h> // Click to install library: http://librarymanager/All#7semi_BME690
 
 // Create a BME690 object using I2C mode with address 0x77
 BME690_7semi bme(0x76, BME690_7semi::MODE_I2C);
@@ -64,7 +64,7 @@ void loop()
 	{
 
 		// Print temperature value in degrees Celsius
-		Serial.print("Temperature (°C): ");
+		Serial.print("Temperature (*C): ");
 		Serial.println(bme.getTemperature(), 2); // 2 decimal places
 
 		// Print pressure value in hectopascals (hPa)
