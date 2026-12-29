@@ -17,11 +17,8 @@
 
 #include <stdio.h>
 
-#include "mbed.h"
-#include "rtos.h"
+#include <Ticker.h>
 
-using namespace std::chrono_literals;
-using namespace std::chrono;
 #include "SparkFunLIS3DH.h" //http://librarymanager/All#SparkFun-LIS3DH
 #include "Wire.h"
 #include <TinyGPS.h>        //http://librarymanager/All#TinyGPS
@@ -82,8 +79,9 @@ uint8_t nodeAppsKey[16] = {0xFB, 0xAC, 0xB6, 0x47, 0xF3, 0x58, 0x45, 0xC7, 0x50,
 static uint8_t m_lora_app_data_buffer[LORAWAN_APP_DATA_BUFF_SIZE];        //< Lora user application data buffer.
 static lmh_app_data_t m_lora_app_data = {m_lora_app_data_buffer, 0, 0, 0, 0}; //< Lora user application data structure.
 
-mbed::Ticker appTimer;
+Ticker appTimer;
 void tx_lora_periodic_handler(void);
+void gps_check(void);
 
 static uint32_t count = 0;
 static uint32_t count_fail = 0;
@@ -225,8 +223,7 @@ void loop()
   if (send_now)
   {
     send_now = false;
-    digitalWrite(LED_BLUE, HIGH);
-    send_lora_frame();
+    gps_check();
   }
 }
 
@@ -246,8 +243,8 @@ void lorawan_has_joined_handler(void)
   if (ret == LMH_SUCCESS)
   {
     delay(1000);
-    // Start the application timer. Time has to be in microseconds
-    appTimer.attach(tx_lora_periodic_handler, (std::chrono::microseconds)(LORAWAN_APP_INTERVAL * 1000));
+    // Start the application timer. Time is in milliseconds
+    appTimer.attach_ms(LORAWAN_APP_INTERVAL, tx_lora_periodic_handler);
   }
 }
 
@@ -307,7 +304,7 @@ void send_lora_frame(void)
     count_fail++;
     Serial.printf("lmh_send fail count %d\n", count_fail);
   }
-  appTimer.attach(tx_lora_periodic_handler, (std::chrono::microseconds)(LORAWAN_APP_INTERVAL * 1000));
+  appTimer.attach_ms(LORAWAN_APP_INTERVAL, tx_lora_periodic_handler);
 }
 
 /**@brief Function for analytical direction.
@@ -335,8 +332,16 @@ void direction_parse(String tmp)
 
 /**@brief Function for handling a LoRa tx timer timeout event.
 */
-String data = "";
 void tx_lora_periodic_handler(void)
+{
+  // This is a timer interrupt, do not do lengthy things here. Signal the loop() instead
+  send_now = true;
+}
+
+/**@brief Reads the accelerometer and the GPS, and sends the position if there is one.
+*/
+String data = "";
+void gps_check(void)
 {
   float x = 0;
   float y = 0;
@@ -407,15 +412,8 @@ void tx_lora_periodic_handler(void)
         m_lora_app_data.buffer[10] = 'W';
       }
       m_lora_app_data.buffsize = 11;
+      digitalWrite(LED_BLUE, HIGH);
       send_lora_frame();
     }
-    else
-    {
-      appTimer.attach(tx_lora_periodic_handler, (std::chrono::microseconds)(LORAWAN_APP_INTERVAL * 1000));
-    }
-  }
-  else
-  {
-    appTimer.attach(tx_lora_periodic_handler, (std::chrono::microseconds)(LORAWAN_APP_INTERVAL * 1000));
   }
 }

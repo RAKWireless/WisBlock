@@ -11,11 +11,7 @@ It is a very simple firmware that provides an AT Command Interface over USB and 
 
 ----
 
-The LPWAN credentials are stored in the flash memory of the RAK11300 LPWAN stamp module. The firmware is written using the Arduino framework. It uses the [RAK-RP-Arduino BSP](https://github.com/RAKWireless/RAK-RP-Arduino) which supports the RAK11300/RAK11310. 
-
-_**REMARK**_  
-_This firmware uses some functions to access the flash memory that are not in the current Arduino BSP (V2.5.2). You need to copy the file `variant.cpp` from `Patch for BSP` into the `variants\WisBlock_RAK11300_Board` folder of the installed BSP.    
-This is not required on newer versions of the BSP_
+The LPWAN credentials are stored in the flash memory of the RAK11300 LPWAN stamp module. The firmware is written using the Arduino framework. It uses the [arduino-pico BSP](https://github.com/earlephilhower/arduino-pico) by Earle F. Philhower, which supports the RAK11300/RAK11310 as the board "RAKwireless RAK11300". In the Arduino IDE, set _Tools > Operating System_ to _FreeRTOS SMP_: the LoRa library needs it.
 
 ----
 

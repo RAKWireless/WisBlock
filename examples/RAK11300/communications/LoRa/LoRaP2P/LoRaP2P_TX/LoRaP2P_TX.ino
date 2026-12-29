@@ -15,11 +15,7 @@
 
 #include <stdio.h>
 
-#include "mbed.h"
-#include "rtos.h"
 
-using namespace std::chrono_literals;
-using namespace std::chrono;
 
 // Function declarations
 void OnTxDone(void);

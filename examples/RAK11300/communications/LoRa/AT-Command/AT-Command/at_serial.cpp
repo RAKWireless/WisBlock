@@ -1,7 +1,7 @@
 /**
  * @file at_serial.cpp
  * @author Bernd Giesecke (bernd.giesecke@rakwireless.com)
- * @brief Thread to handle Serial input
+ * @brief Task to handle Serial input
  * @version 0.1
  * @date 2021-10-09
  * 
@@ -10,24 +10,22 @@
  */
 #include "main.h"
 
-/** The event handler thread */
-Thread _thread_handle_serial(osPriorityNormal, 4096);
-
-/** Thread id for lora event thread */
-osThreadId _serial_task_thread = NULL;
+/** Task that handles the serial input */
+TaskHandle_t _serial_task_thread = NULL;
 
 void serial1_rx_handler(void)
 {
 	if (_serial_task_thread != NULL)
 	{
-		osSignalSet(_serial_task_thread, SIGNAL_RX);
+		BaseType_t woken = pdFALSE;
+		xTaskNotifyFromISR(_serial_task_thread, SIGNAL_RX, eSetBits, &woken);
+		portYIELD_FROM_ISR(woken);
 	}
 }
 
 // Task to handle timer events
-void _serial_task()
+void _serial_task(void *parameters)
 {
-	_serial_task_thread = osThreadGetId();
 	// attachInterrupt(SERIAL1_RX, serial1_rx_handler, RISING);
 
 	// Flush for serial USB RX
@@ -63,7 +61,7 @@ void _serial_task()
 		}
 
 		// Wait for serial 1 RX
-		// osEvent event = osSignalWait(0, osWaitForever);
+		// xTaskNotifyWait(0, 0xFFFFFFFF, NULL, portMAX_DELAY);
 		if (Serial1.available())
 		{
 			while (Serial1.available() > 0)
@@ -79,9 +77,7 @@ void _serial_task()
 
 bool init_serial_task(void)
 {
-	_thread_handle_serial.start(_serial_task);
-	_thread_handle_serial.set_priority(osPriorityNormal);
-
-	/// \todo how to detect that the task is really created
-	return true;
+	// At the priority of loop(), with a 4 kB stack: FreeRTOS counts it in words
+	return xTaskCreate(_serial_task, "SERIAL", 4096 / sizeof(StackType_t), NULL,
+					   uxTaskPriorityGet(NULL), &_serial_task_thread) == pdPASS;
 }

@@ -162,7 +162,8 @@ void setup()
   Serial.println("RAK15002 SD Card Test.");
   Serial.println("=====================================");
   
-  if (!SD.begin()) 
+  // The card's chip select is SS, the CS line of the WisBlock SPI bus
+  if (!SD.begin(SS)) 
   {    
     Serial.println("Card Mount Failed! Please make sure the card is inserted!");
     return;

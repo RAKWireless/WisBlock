@@ -160,7 +160,7 @@ void lpwan_join_fail_handler(void)
 	if (loop_thread != NULL)
 	{
 		APP_LOG("LORA", "Join failed, report event");
-		osSignalSet(loop_thread, SIGNAL_JOIN_FAIL);
+		notify_loop(SIGNAL_JOIN_FAIL);
 	}
 }
 
@@ -212,7 +212,7 @@ static void lpwan_joined_handler(void)
 	if (loop_thread != NULL)
 	{
 		APP_LOG("LORA", "Join success, report event");
-		osSignalSet(loop_thread, SIGNAL_JOIN_SUCCESS);
+		notify_loop(SIGNAL_JOIN_SUCCESS);
 	}
 }
 
@@ -237,7 +237,7 @@ static void lpwan_rx_handler(lmh_app_data_t *app_data)
 	if (loop_thread != NULL)
 	{
 		APP_LOG("LORA", "Packet received, report event");
-		osSignalSet(loop_thread, SIGNAL_RX);
+		notify_loop(SIGNAL_RX);
 	}
 }
 
@@ -254,7 +254,7 @@ static void lpwan_class_confirm_handler(DeviceClass_t Class)
 	if (loop_thread != NULL)
 	{
 		APP_LOG("LORA", "Join success, report event");
-		osSignalSet(loop_thread, SIGNAL_JOIN_SUCCESS);
+		notify_loop(SIGNAL_JOIN_SUCCESS);
 	}
 	g_lpwan_has_joined = true;
 }
@@ -271,7 +271,7 @@ static void lpwan_unconfirm_tx_finished(void)
 	if (loop_thread != NULL)
 	{
 		APP_LOG("LORA", "TX success, report event");
-		osSignalSet(loop_thread, SIGNAL_UNCONF_TX);
+		notify_loop(SIGNAL_UNCONF_TX);
 	}
 }
 
@@ -290,12 +290,12 @@ static void lpwan_confirm_tx_finished(bool result)
 		if (g_rx_fin_result)
 		{
 			APP_LOG("LORA", "TX success, report event");
-			osSignalSet(loop_thread, SIGNAL_CONF_TX_ACK);
+			notify_loop(SIGNAL_CONF_TX_ACK);
 		}
 		else
 		{
 			APP_LOG("LORA", "TX failed, report event");
-			osSignalSet(loop_thread, SIGNAL_CONF_TX_NAK);
+			notify_loop(SIGNAL_CONF_TX_NAK);
 		}
 	}
 }

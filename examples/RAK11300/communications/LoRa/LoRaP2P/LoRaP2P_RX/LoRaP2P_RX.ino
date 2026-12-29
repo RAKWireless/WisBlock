@@ -14,11 +14,7 @@
 
 #include <stdio.h>
 
-#include "mbed.h"
-#include "rtos.h"
 
-using namespace std::chrono_literals;
-using namespace std::chrono;
 
 // Function declarations
 void OnRxDone(uint8_t *payload, uint16_t size, int16_t rssi, int8_t snr);
