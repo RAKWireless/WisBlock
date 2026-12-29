@@ -42,9 +42,9 @@ void setup() {
   PDM.setGain(20);
   
   // initialize PDM with:
-  // - 2 means stereo, 1 means single
+  // - stereo: both microphones. Use left or right for only one of them
   // - a 16 kHz sample rate
-  if (!PDM.begin(2, 16000)) 
+  if (!PDM.begin(stereo, 16000)) 
   {
     Serial.println("Failed to start PDM!");
     while (1);
