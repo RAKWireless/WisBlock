@@ -12,6 +12,7 @@
  */
 
 #include "app.h"
+#include <esp_mac.h> // esp_read_mac(): Arduino.h no longer includes it since Arduino-ESP32 3.0
 
 /** Timer since last position message was sent */
 time_t last_pos_send = 0;
