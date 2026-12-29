@@ -3,7 +3,9 @@ Example code that shows how to minimize the power consumption of the WisBlock Co
 
 # This is not using LoRaWAN!
 
-The code is made for Arduino IDE and PlatformIO and available in the corresponding folders.  
+The code builds with both the Arduino IDE and PlatformIO:
+- **Arduino IDE:** open `RAK4631-Deep-Sleep-P2P.ino` and select the board **WisBlock RAK4631** from _RAKwireless nRF Boards_. The board _WisBlock Core RAK4631 Board_ has a similar name but is for RUI3, and the code does not build with it.
+- **PlatformIO:** open this folder.
   
 There are two options for the code.  
 - Transmitting frequently only

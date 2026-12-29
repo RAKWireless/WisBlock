@@ -99,7 +99,7 @@ void loop()
     return;
   }
   
-  if (abs(millis() - timer) > PUBLISH_FREQUENCY) 
+  if ((millis() - timer) > PUBLISH_FREQUENCY) 
   {
     ubidots.add(VARIABLE_LABEL, bme.temperature);
     ubidots.add(VARIABLE_LABEL_2, bme.humidity);

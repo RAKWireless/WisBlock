@@ -45,18 +45,21 @@ The only thing that requires some work is to setup the WisBlock system with the 
 <center><img src="./assets/hardware.jpg" alt="Hardware Setup"></center>
 The code in this repository is for the Hummingbird Gateway and supports beside of the communication to the Blues Notecard a RAK1906 environment sensor. The code can be used as well for a simple sensor node with a RAK1906 sensor without the Blues Notecard.
 
+The code builds with both the Arduino IDE and PlatformIO:
+- **Arduino IDE:** open `Blues-Hummingbird-Gateway.ino` and select the board **WisBlock RAK4631** from _RAKwireless nRF Boards_. The board _WisBlock Core RAK4631 Board_ has a similar name but is for RUI3, and the code does not build with it.
+- **PlatformIO:** open this folder.
+
 ### ⚠️ _IMPORTANT 1_ ⚠️    
 You have to setup your Notecard at Blues.IO before it can be used. This setup is not scope of this README, please follow the very good [Quickstart](https://dev.blues.io/quickstart/) guides provided by Blues.    
 
 ### ⚠️ _IMPORTANT 2_ ⚠️        
-To connect the Blues Notecard, a _**Product UID**_ is required. This product UID is created while you setup your Notecard in the Notehub following the above mentioned Quickstart. Of course I am not sharing my Product UID here. The Product UID is defined in a file named _**`product_uid.h`**_ that you have to create in the src file of the project. The content of this file is like this:    
+To connect the Blues Notecard, a _**Product UID**_ is required. This product UID is created while you setup your Notecard in the Notehub following the above mentioned Quickstart. Of course I am not sharing my Product UID here. The Product UID is defined in the file [_**`product_uid.h`**_](./product_uid.h). The content of this file is like this:    
 ```cpp
 #ifndef PRODUCT_UID
-#define PRODUCT_UID "<YOUR_PRODUCT_UID_NEEDS_TO_BE_HERE>" // "com.my-company.my-name:my-project"
-#pragma message "PRODUCT_UID is not defined in this example. Please ensure your Notecard has a product identifier set before running this example or define it in code here. More details at https://dev.blues.io/tools-and-sdks/samples/product-uid"
+#define PRODUCT_UID "com.my-company.my-name:my-project" // "com.my-company.my-name:my-project"
 #endif
 ```
-You have to replace _**`<YOUR_PRODUCT_UID_NEEDS_TO_BE_HERE>`**_ with your own product UID.    
+You have to replace _**`com.my-company.my-name:my-project`**_ in the `#define` with your own product UID.    
 
 ### ⚠️ _IMPORTANT 3_ ⚠️    
 In the file _**blues.cpp**_ the firmware is setting up the APN and the connection mode.    
